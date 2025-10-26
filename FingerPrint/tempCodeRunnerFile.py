@@ -1,0 +1,1 @@
+preprocessed_image = data_transforms['val'](image)

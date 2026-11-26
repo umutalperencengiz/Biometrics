@@ -1,0 +1,10 @@
+{
+  "width": 70,
+  "height": 100,
+  "dim": 7000,
+  "components": 60,
+  "totalComponents": 409,
+  "identities": 19,
+  "trainImages": 409,
+  "note": "OpenCV EigenFaceRecognizer_create() trained on the 70x100 ROI crops; first 60 components kept, ordered by eigenvalue"
+}

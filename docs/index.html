@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biometrics — eight modalities, one repository</title>
+  <meta name="description" content="Eight biometric recognition projects: face, fingerprint, iris, gait, voice, keystroke dynamics and retinal vessels. Classical pipelines and learned models, with measured results." />
+  <meta name="theme-color" content="#070a0f" />
+  <meta property="og:title" content="Biometrics — eight modalities, one repository" />
+  <meta property="og:description" content="Classical computer vision and deep learning for face, fingerprint, iris, gait, voice, keystroke and retinal vessel recognition." />
+  <meta property="og:image" content="assets/hero_montage.jpg" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070a0f'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2335d0a5'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="static/site.css?v=23" />
+  <script src="static/site.js?v=23" defer></script>
+  <script src="static/demos.js?v=23" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/overview">
+        <span class="brand-mark"></span>
+        <span class="brand-text">biometrics<b>&nbsp;lab</b></span>
+      </a>
+      <nav class="topnav" role="tablist" aria-label="Projects">
+        <a role="tab" id="tab-overview" data-view="overview" href="#/overview" aria-controls="view-overview" aria-selected="true">Overview</a>
+        <a role="tab" id="tab-face" data-view="face" href="#/face" aria-controls="view-face" aria-selected="false">Face</a>
+        <a role="tab" id="tab-fingerprint" data-view="fingerprint" href="#/fingerprint" aria-controls="view-fingerprint" aria-selected="false">Fingerprint</a>
+        <a role="tab" id="tab-iris" data-view="iris" href="#/iris" aria-controls="view-iris" aria-selected="false">Iris</a>
+        <a role="tab" id="tab-gait" data-view="gait" href="#/gait" aria-controls="view-gait" aria-selected="false">Gait</a>
+        <a role="tab" id="tab-voice" data-view="voice" href="#/voice" aria-controls="view-voice" aria-selected="false">Voice</a>
+        <a role="tab" id="tab-keystroke" data-view="keystroke" href="#/keystroke" aria-controls="view-keystroke" aria-selected="false">Keystroke</a>
+        <a role="tab" id="tab-keystroke-ai" data-view="keystroke-ai" href="#/keystroke-ai" aria-controls="view-keystroke-ai" aria-selected="false">Deep keystroke</a>
+        <a role="tab" id="tab-retina" data-view="retina" href="#/retina" aria-controls="view-retina" aria-selected="false">Retina</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+
+    <!-- ================================================================ OVERVIEW -->
+    <section class="view" id="view-overview" data-view="overview" role="tabpanel" aria-labelledby="tab-overview">
+
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>biometrics · eight projects, one repository</p>
+          <h1>One repository. Eight ways to recognise a person.</h1>
+          <p class="lede">
+            Face, fingerprint, iris, gait, voice, typing rhythm and the blood vessels inside an eye.
+            Each project pairs a <strong>classical pipeline</strong> built from scratch with a
+            <strong>learned model</strong> where one makes sense — then measures the result instead of
+            just running the code.
+          </p>
+          <p class="lede" style="margin-bottom:24px">
+            Eight modalities, eight datasets, and a consistent question underneath all of them:
+            <strong>how much identity survives the sensor?</strong>
+          </p>
+          <p class="lede" style="margin-bottom:24px">
+            Seven demos run <strong>in this page</strong>: open your camera or drop in an image and
+            watch the actual pipeline — pre-processing, projection, thresholding, scoring — happen
+            locally. Nothing is uploaded.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#projects">Browse the projects</a>
+            <a class="btn" href="#overview-results">See all results</a>
+            <a class="btn" href="https://github.com/umutalperencengiz/Biometrics" target="_blank" rel="noopener">Repository ↗</a>
+          </div>
+          <div class="chips">
+            <span class="chip">8 modalities</span>
+            <span class="chip">8 datasets</span>
+            <span class="chip">7 live demos</span>
+            <span class="chip">OpenCV · scikit-learn · PyTorch · Keras</span>
+          </div>
+        </div>
+
+        <figure class="hero-figure">
+          <img src="assets/hero_montage.jpg" alt="Four biometric samples: a face, an iris, a fingerprint and a retinal image" />
+          <figcaption>
+            <span>Caltech · MMU · FVC2000 · STARE</span>
+            <span>real samples from the repo</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <section class="stats-strip" aria-label="Headline numbers">
+        <div class="stat-card">
+          <b>8<em>modalities</em></b>
+          <span>physical + behavioural</span>
+          <small>appearance → motion → timing</small>
+        </div>
+        <div class="stat-card">
+          <b>8<em>datasets</em></b>
+          <span>public benchmarks + own captures</span>
+          <small class="up">Caltech · FVC2000 · MMU · CASIA-B · DSL · STARE · VoxCeleb1</small>
+        </div>
+        <div class="stat-card">
+          <b>96.9<em>%</em></b>
+          <span>best face top-1 accuracy</span>
+          <small>Fisherfaces &amp; LBPH, 97 held-out images</small>
+        </div>
+        <div class="stat-card">
+          <b>1.81<em>% EER</em></b>
+          <span>speaker verification (reference)</span>
+          <small>D-TDNN, VoxCeleb1-O, 2.8 M params</small>
+        </div>
+      </section>
+
+      <section class="section" id="projects">
+        <div class="section-head">
+          <div>
+            <h2>Pick a modality</h2>
+            <p>Every card opens a full write-up: pipeline, dataset, measured numbers, the images that came out of it, and what the result does <em>not</em> prove.</p>
+          </div>
+          <span class="badge">8 projects</span>
+        </div>
+
+        <div class="projects">
+          <a class="pcard" href="#/face" style="--card-accent: var(--accent)">
+            <span class="glyph">FR</span>
+            <h3>Face recognition</h3>
+            <span class="pmeta">Caltech Faces · 409 images</span>
+            <span class="pmetric"><b>96.9%</b> top-1<br>Eigen · Fisher · LBPH</span>
+          </a>
+          <a class="pcard" href="#/fingerprint" style="--card-accent: var(--amber)">
+            <span class="glyph">FP</span>
+            <h3>Fingerprint</h3>
+            <span class="pmeta">FVC2000 · 10 classes</span>
+            <span class="pmetric"><b>96.5%</b> val accuracy<br>ResNet18 transfer</span>
+          </a>
+          <a class="pcard" href="#/iris" style="--card-accent: var(--violet)">
+            <span class="glyph">IR</span>
+            <h3>Iris recognition</h3>
+            <span class="pmeta">MMU + course set</span>
+            <span class="pmetric"><b>3/3</b> open-set decisions<br>Gabor code · Hamming</span>
+          </a>
+          <a class="pcard" href="#/gait" style="--card-accent: var(--blue)">
+            <span class="glyph">GT</span>
+            <h3>Gait recognition</h3>
+            <span class="pmeta">CASIA-B silhouettes</span>
+            <span class="pmetric"><b>89–99%</b> per run<br>GEI + RandomForest</span>
+          </a>
+          <a class="pcard" href="#/voice" style="--card-accent: var(--accent)">
+            <span class="glyph">VO</span>
+            <h3>Speaker recognition</h3>
+            <span class="pmeta">9 speakers · MFCC</span>
+            <span class="pmetric"><b>8/9</b> clips identified<br>GMM · D-TDNN reference</span>
+          </a>
+          <a class="pcard" href="#/keystroke" style="--card-accent: var(--amber)">
+            <span class="glyph">KS</span>
+            <h3>Keystroke dynamics</h3>
+            <span class="pmeta">DSL · 51 subjects</span>
+            <span class="pmetric"><b>GMM</b> + LOOM threshold<br>H · DD · UD timing</span>
+          </a>
+          <a class="pcard" href="#/keystroke-ai" style="--card-accent: var(--violet)">
+            <span class="glyph">K+</span>
+            <h3>Deep keystroke</h3>
+            <span class="pmeta">DSL · 51 classes</span>
+            <span class="pmetric"><b>89.9%</b> accuracy<br>6 feature views · MLP</span>
+          </a>
+          <a class="pcard" href="#/retina" style="--card-accent: var(--blue)">
+            <span class="glyph">RV</span>
+            <h3>Retinal vessels</h3>
+            <span class="pmeta">STARE · RIDB</span>
+            <span class="pmetric"><b>0.44</b> Dice<br>morphology → skeleton</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section" id="overview-results">
+        <div class="section-head">
+          <div>
+            <h2>All results, one table</h2>
+            <p>Green numbers were measured on this machine from the code and data in the repository. Reference results come from the third-party implementations that ship alongside — they are labelled as such.</p>
+          </div>
+          <span class="badge">measured + reproduced</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="results-table">
+            <caption>Closed-set numbers unless a project says otherwise.</caption>
+            <thead>
+              <tr>
+                <th>Modality</th>
+                <th>Dataset</th>
+                <th>Approach</th>
+                <th>Headline result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Face</td>
+                <td>Caltech Faces</td>
+                <td class="wrap">Eigenfaces / Fisherfaces / LBPH; FaceNet + SVM</td>
+                <td class="num best">96.9% top-1</td>
+              </tr>
+              <tr>
+                <td>Fingerprint</td>
+                <td>FVC2000 (10 fingers)</td>
+                <td class="wrap">ResNet18 transfer learning</td>
+                <td class="num best">96.5% val</td>
+              </tr>
+              <tr>
+                <td>Iris</td>
+                <td>MMU + course set</td>
+                <td class="wrap">Gabor code + Hamming; VGG16 → PCA → SVM</td>
+                <td class="num best">3/3 decisions</td>
+              </tr>
+              <tr>
+                <td>Gait</td>
+                <td>CASIA-B</td>
+                <td class="wrap">GEI + RandomForest; GaitGraph GCN</td>
+                <td class="num best">89–99% · 87.7% GCN</td>
+              </tr>
+              <tr>
+                <td>Voice</td>
+                <td>9-speaker set</td>
+                <td class="wrap">MFCC + GMM; D-TDNN reference</td>
+                <td class="num best">8/9 · 1.81% EER</td>
+              </tr>
+              <tr>
+                <td>Keystroke</td>
+                <td>DSL StrongPassword</td>
+                <td class="wrap">GMM + LOOM threshold</td>
+                <td class="num" id="overview-keystroke">62.5% overall</td>
+              </tr>
+              <tr>
+                <td>Deep keystroke</td>
+                <td>DSL StrongPassword</td>
+                <td class="wrap">2 × 150 MLP, six feature views</td>
+                <td class="num best">89.9%</td>
+              </tr>
+              <tr>
+                <td>Retina</td>
+                <td>STARE / RIDB</td>
+                <td class="wrap">CLAHE + adaptive threshold + skeleton</td>
+                <td class="num best">0.44 Dice</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <div>
+            <h3>How to read the numbers</h3>
+            <p><strong>Measured</strong> means the pipeline in this repository was run on the data in this repository: same split, same seed where the code fixes one. <strong>Reference</strong> means a third-party implementation is included as a baseline (GaitGraph, D-TDNN, VesselSeg-Pytorch) and the published result is quoted, not re-trained.</p>
+            <p>Accuracy on a 9-speaker set or a 97-image test split is a sanity check, not a benchmark. The write-ups say so explicitly, and each project lists its own limits.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="pager">
+        <a class="next" href="#/face">
+          <small>Start here →</small>
+          <b>Face recognition</b>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================================================================ FACE -->
+    <section class="view" id="view-face" data-view="face" role="tabpanel" aria-labelledby="tab-face" hidden>
+      <div class="crumbs"><a href="#/overview">Overview</a> / <span>Face</span></div>
+      <div class="view-head">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>modality 01 · appearance</p>
+        <h1>Face recognition</h1>
+        <p class="lede">
+          Three classical subspace recognisers on Caltech Faces 1999, plus a modern embedding pipeline.
+          The dataset is small and uncontrolled — 450 images, 27 identities — so only identities with at
+          least 20 images are kept: <strong>19 identities, 409 images</strong>, split 312 train / 97 test.
+        </p>
+        <div class="chips">
+          <span class="chip">Caltech Faces</span>
+          <span class="chip">409 images · 19 identities</span>
+          <span class="chip">OpenCV · facenet-pytorch</span>
+        </div>
+      </div>
+
+      <section class="stats-strip">
+        <div class="stat-card">
+          <b>96.9<em>%</em></b>
+          <span>best top-1 accuracy</span>
+          <small class="up">LBPH and Fisherfaces tie</small>
+        </div>
+        <div class="stat-card">
+          <b>312<em>/97</em></b>
+          <span>train / test images</span>
+          <small>75/25 split, seed 13</small>
+        </div>
+        <div class="stat-card">
+          <b>19</b>
+          <span>identities kept</span>
+          <small>≥ 20 images per person</small>
+        </div>
+        <div class="stat-card">
+          <b>70<em>×100</em></b>
+          <span>grayscale input</span>
+          <small>ROI from ImageData.mat</small>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>Try it — eigenface reconstruction</h2>
+            <p>Upload a photo or open your camera. The face is cropped, squeezed into the same 70 × 100 grayscale patch the recogniser uses, and rebuilt from the leading eigenfaces of the trained model. Drag the slider to throw components away and watch the identity go with them.</p>
+          </div>
+          <span class="badge">runs in your browser</span>
+        </div>
+
+        <div class="demo" data-demo="face">
+          <div class="demo-bar">
+            <button class="btn btn--sm" data-cap="upload">Upload photo</button>
+            <button class="btn btn--sm" data-cap="camera">Use camera</button>
+            <button class="btn btn--sm" data-cap="sample">Sample face</button>
+            <span class="demo-status" data-cap-status>nothing leaves your browser</span>
+          </div>
+          <div class="demo-body">
+            <canvas class="demo-canvas" data-canvas width="960" height="392"></canvas>
+            <div class="demo-side">
+              <label class="demo-knob">
+                <span class="knob-head">eigenfaces kept <b data-out="k">20</b></span>
+                <input type="range" data-knob="k" min="1" max="60" value="20" />
+              </label>
+              <div class="demo-out" data-out="stat">load a face to start</div>
+              <div class="demo-out" data-out="faces"></div>
+            </div>
+          </div>
+          <input type="file" accept="image/*" hidden data-file />
+          <p class="demo-note">Eigenfaces is the weakest of the three classical recognisers — 85.6% against 96.9% for LBPH — and the reconstruction shows why: identity lives in high-frequency detail that the leading components do not keep. The model is the real <code>EigenFaceRecognizer_create()</code> fit on the 312 training crops. There is no face detector in this demo, so crop tight to one face: a group photo is squeezed whole into the 70 × 100 patch.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>Classical subspace recognisers</h2>
+            <p>Same crops, same split, three different ways to compress a face into a decision.</p>
+          </div>
+          <span class="badge">measured here</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="results-table">
+            <thead>
+              <tr><th>Model</th><th>Top-1 accuracy</th><th>What it is doing</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Eigenfaces</td><td class="num">85.6%</td><td class="wrap">PCA projection; nearest neighbour in face space</td></tr>
+              <tr><td>Fisherfaces</td><td class="num best">96.9%</td><td class="wrap">LDA on top of PCA; maximises between-class separation</td></tr>
+              <tr><td>LBPH</td><td class="num best">96.9%</td><td class="wrap">Local binary patterns + histogram distance; illumination-tolerant</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="grid grid--2">
+        <div class="card">
+          <h3>Pipeline</h3>
+          <div class="pipeline">
+            <div class="step"><span class="step-num">1</span><div><b>Read the ROI metadata</b><span>Top-left / bottom-right boxes come from <code>ImageData.mat</code>, not a detector.</span></div></div>
+            <div class="step"><span class="step-num">2</span><div><b>Crop and normalise</b><span>Grayscale crop → resize to 70 × 100 → no histogram equalisation.</span></div></div>
+            <div class="step"><span class="step-num">3</span><div><b>Seeded split</b><span>75/25 with <code>random.seed(13)</code>: 312 train, 97 test.</span></div></div>
+            <div class="step"><span class="step-num">4</span><div><b>Train three recognisers</b><span>OpenCV EigenFace, FisherFace and LBPH with default hyper-parameters.</span></div></div>
+            <div class="step"><span class="step-num">5</span><div><b>Score top-1</b><span>Predicted label equals the person label, no rejection option.</span></div></div>
+          </div>
+        </div>
+
+        <figure class="card media-card">
+          <img src="assets/face_raw.jpg" alt="A Caltech Faces photograph" loading="lazy" />
+          <div class="media-grid mt-18">
+            <figure>
+              <img src="assets/face_roi.png" alt="The aligned, cropped face region" loading="lazy" />
+              <figcaption>ROI crop · resized</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/face_raw.jpg" alt="Original Caltech frame" loading="lazy" />
+              <figcaption>source frame</figcaption>
+            </figure>
+          </div>
+        </figure>
+      </div>
+
+      <div class="two-col mt-18">
+        <div class="card">
+          <h3>Deep extension: FaceNet embeddings</h3>
+          <p>An MTCNN detector feeds InceptionResnetV1 (VGGFace2) to produce 512-D embeddings, then a linear SVM classifies them. The code is in <code>face_AIextension.py</code>; it needs the pretrained weights, so the number above is the classical baseline.</p>
+          <p class="mono" style="color:var(--dim);font-size:11.5px">MTCNN → InceptionResnetV1 → 512-D → linear SVM</p>
+        </div>
+        <div class="card">
+          <h3>Why the gap matters</h3>
+          <p>Eigenfaces loses over 11 points to LBPH on exactly the same pixels. That is not a tuning artefact — PCA is global and lighting-sensitive, while LBPH compares local texture histograms.</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <div>
+          <h3>Limits</h3>
+          <p>97 test images means one image is worth about one percentage point. There is no open-set rejection: every probe is assigned to one of the 19 identities, even a stranger. Caltech Faces is frontal and studio-lit — this is a teaching dataset, not a surveillance benchmark.</p>
+        </div>
+      </div>
+
+      <div class="pager">
+        <a href="#/overview"><small>← Back</small><b>Overview</b></a>
+        <a class="next" href="#/fingerprint"><small>Next →</small><b>Fingerprint</b></a>
+      </div>
+    </section>
+
+    <!-- ================================================================ FINGERPRINT -->
+    <section class="view" id="view-fingerprint" data-view="fingerprint" role="tabpanel" aria-labelledby="tab-fingerprint" hidden>
+      <div class="crumbs"><a href="#/overview">Overview</a> / <span>Fingerprint</span></div>
+      <div class="view-head">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>modality 02 · ridge pattern</p>
+        <h1>Fingerprint classification</h1>
+        <p class="lede">
+          Transfer learning on an FVC2000 subset: ten finger classes, 800 images, a ResNet18 initialised
+          on ImageNet and fine-tuned for 25 epochs. The best validation checkpoint is kept and scored on
+          a held-out split of 201 images.
+        </p>
+        <div class="chips">
+          <span class="chip">FVC2000 DB1_B</span>
+          <span class="chip">10 classes</span>
+          <span class="chip">PyTorch · torchvision</span>
+        </div>
+      </div>
+
+      <section class="stats-strip">
+        <div class="stat-card">
+          <b>96.5<em>%</em></b>
+          <span>validation accuracy</span>
+          <small class="up">best checkpoint · 201 images</small>
+        </div>
+        <div class="stat-card">
+          <b>599<em>/201</em></b>
+          <span>train / val images</span>
+          <small>10 balanced classes</small>
+        </div>
+        <div class="stat-card">
+          <b>25</b>
+          <span>epochs</span>
+          <small>SGD 1e-3 · momentum 0.9</small>
+        </div>
+        <div class="stat-card">
+          <b>44.8<em>MB</em></b>
+          <span>saved checkpoint</span>
+          <small><code>model_ft.pth</code></small>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>Try it — run the checkpoint in your browser</h2>
+            <p>Upload a fingerprint or take a picture of one. The page runs the repository's trained ResNet18 through ONNX Runtime, entirely on your device. It answers the only question this model can answer: which of the ten enrolment fingers does this impression look like?</p>
+          </div>
+          <span class="badge">real checkpoint</span>
+        </div>
+
+        <div class="demo" data-demo="fingerprint">
+          <div class="demo-bar">
+            <button class="btn btn--sm" data-cap="upload">Upload fingerprint</button>
+            <button class="btn btn--sm" data-cap="camera">Use camera</button>
+            <button class="btn btn--sm" data-cap="sample">Sample print</button>
+            <span class="demo-status" data-cap-status>model loads on first run · 11 MB</span>
+          </div>
+          <div class="demo-body">
+            <canvas class="demo-canvas" data-canvas width="640" height="640"></canvas>
+            <div class="demo-side">
+              <div class="demo-out" data-out="stat">waiting for an image</div>
+              <div class="conf" data-out="conf"></div>
+            </div>
+          </div>
+          <input type="file" accept="image/*" hidden data-file />
+          <p class="demo-note">The checkpoint is <code>FingerPrint/model_ft.pth</code>, exported to ONNX and statically quantised to INT8 for the web. On the 201 validation images the quantised graph keeps <b>96.0%</b> accuracy against <b>96.5%</b> for FP32, and the two agree on the predicted class for every image. Ten classes means ten enrolled fingers from the FVC2000 subset — this is closed-set identification, not an AFIS matcher, and it has no way to answer “not enrolled”.</p>
+        </div>
+      </section>
+
+      <div class="grid grid--wide">
+        <div class="card">
+          <h3>Pipeline</h3>
+          <div class="pipeline">
+            <div class="step"><span class="step-num">1</span><div><b>Augment and crop</b><span>RandomResizedCrop(224) + horizontal flip for train; resize 256 → centre crop 224 for validation.</span></div></div>
+            <div class="step"><span class="step-num">2</span><div><b>ImageNet ResNet18</b><span>Final fully-connected layer replaced with a 10-way linear head.</span></div></div>
+            <div class="step"><span class="step-num">3</span><div><b>Fine-tune</b><span>SGD, lr 0.001, momentum 0.9; StepLR drops × 0.1 every 7 epochs.</span></div></div>
+            <div class="step"><span class="step-num">4</span><div><b>Keep the best epoch</b><span>Validation accuracy decides which state dict is saved.</span></div></div>
+            <div class="step"><span class="step-num">5</span><div><b>Evaluate</b><span>Reload <code>model_ft.pth</code> and score the 201-image validation split.</span></div></div>
+          </div>
+        </div>
+
+        <figure class="card media-card">
+          <img src="assets/fingerprint_sample.png" alt="An FVC2000 fingerprint impression" loading="lazy" style="max-width:240px;margin:0 auto" />
+          <figcaption class="mono" style="margin-top:10px;font-size:10.5px;color:var(--dim);text-align:center">held-out FVC2000 image · 00000_65.bmp</figcaption>
+        </figure>
+      </div>
+
+      <div class="two-col mt-18">
+        <div class="card">
+          <h3>Configuration</h3>
+          <div class="table-wrap" style="border:0;background:none">
+            <table class="results-table" style="min-width:0">
+              <tbody>
+                <tr><td>Backbone</td><td class="num">ResNet18 (ImageNet)</td></tr>
+                <tr><td>Input</td><td class="num">224 × 224 RGB</td></tr>
+                <tr><td>Batch size</td><td class="num">10</td></tr>
+                <tr><td>Optimiser</td><td class="num">SGD · lr 1e-3 · m 0.9</td></tr>
+                <tr><td>Schedule</td><td class="num">StepLR 7 · γ 0.1</td></tr>
+                <tr><td>Epochs</td><td class="num">25</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h3>What the model actually learns</h3>
+          <p>With ten fingers and hundreds of impressions each, this is closed-set identification: the network learns ridge-flow and orientation signatures that separate the ten enrolment classes.</p>
+          <p>It is not a fingerprint matcher. There is no minutiae extraction, no alignment, and no “this finger is not enrolled” answer — a real AFIS needs all three.</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <div>
+          <h3>Limits</h3>
+          <p>A validation split from the same capture session overstates real-world performance: new pressure, rotation and sensor noise are not represented. The repository's <code>fvc2000_final_test</code> folder is the intended external check; it is scored by inspection because the ground-truth labels are not stored with it.</p>
+        </div>
+      </div>
+
+      <div class="pager">
+        <a href="#/face"><small>← Previous</small><b>Face recognition</b></a>
+        <a class="next" href="#/iris"><small>Next →</small><b>Iris recognition</b></a>
+      </div>
+    </section>
+
+    <!-- ================================================================ IRIS -->
+    <section class="view" id="view-iris" data-view="iris" role="tabpanel" aria-labelledby="tab-iris" hidden>
+      <div class="crumbs"><a href="#/overview">Overview</a> / <span>Iris</span></div>
+      <div class="view-head">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>modality 03 · texture</p>
+        <h1>Iris recognition</h1>
+        <p class="lede">
+          A Daugman-flavoured pipeline built from scratch: remove the specular highlight, find the pupil
+          and iris boundaries, encode the texture with a Gabor filter bank, and compare 2,304-bit codes
+          with a Hamming distance. A VGG16 → PCA → SVM classifier covers the learned side.
+        </p>
+        <div class="chips">
+          <span class="chip">MMU Iris Database</span>
+          <span class="chip">course iris set · 10 gallery / 3 probes</span>
+          <span class="chip">OpenCV · scikit-image</span>
+        </div>
+      </div>
+
+      <section class="stats-strip">
+        <div class="stat-card">
+          <b>2,304<em>bits</em></b>
+          <span>iris code length</span>
+          <small>8 orientations × 144 sample points</small>
+        </div>
+        <div class="stat-card">
+          <b>0.200</b>
+          <span>accept threshold</span>
+          <small>minimum Hamming distance wins</small>
+        </div>
+        <div class="stat-card">
+          <b>2/2</b>
+          <span>known probes accepted</span>
+          <small class="up">0.076 · 0.077 distance</small>
+        </div>
+        <div class="stat-card">
+          <b>1/1</b>
+          <span>unknown probe rejected</span>
+          <small class="down">0.208 — only 0.008 above the cut</small>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>Try it — the pipeline on your own eye</h2>
+            <p>Upload an eye photo or open your camera. A browser port of <code>iris_classic.py</code> removes the specular highlight, finds the pupil and iris circles, unwraps the iris into a rectangular strip and computes the Gabor response. Adjust the boundaries if the automatic search misses.</p>
+          </div>
+          <span class="badge">runs in your browser</span>
+        </div>
+
+        <div class="demo" data-demo="iris">
+          <div class="demo-bar">
+            <button class="btn btn--sm" data-cap="upload">Upload eye photo</button>
+            <button class="btn btn--sm" data-cap="camera">Use camera</button>
+            <button class="btn btn--sm" data-cap="sample">Sample iris</button>
+            <span class="demo-status" data-cap-status>nothing leaves your browser</span>
+          </div>
+          <div class="demo-body">
+            <canvas class="demo-canvas" data-canvas width="980" height="470"></canvas>
+            <div class="demo-side">
+              <label class="demo-knob">
+                <span class="knob-head">pupil radius <b data-out="pupil">100%</b></span>
+                <input type="range" data-knob="pupil" min="40" max="180" value="100" />
+              </label>
+              <label class="demo-knob">
+                <span class="knob-head">iris radius <b data-out="iris">100%</b></span>
+                <input type="range" data-knob="iris" min="50" max="160" value="100" />
+              </label>
+              <div class="demo-out" data-out="stat">load an eye photo to start</div>
+            </div>
+          </div>
+          <input type="file" accept="image/*" hidden data-file />
+          <p class="demo-note">The circles come from a radial brightness gradient, the strip is a rubber-sheet unwrap between them, and the last panel is the equalised texture the encoder samples. The matcher itself is not wired to this demo: with five gallery identities any threshold would be decoration, not evaluation.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>Open-set demo</h2>
+            <p>These are real distances computed from the repository's gallery and probes. Drag the threshold to see when the unknown probe flips from rejected to falsely accepted.</p>
+          </div>
+          <span class="badge">interactive · real data</span>
+        </div>
+
+        <div class="card">
+          <div class="threshold-head">
+            <h3>Hamming distance threshold</h3>
+            <div class="threshold-control">
+              <span>accept if d &lt;</span>
+              <input type="range" id="irisThreshold" min="0.05" max="0.30" step="0.001" value="0.2" aria-label="Iris accept threshold" />
+              <span id="irisThresholdValue">0.200</span>
+            </div>
+          </div>
+          <div class="decision-list" id="irisDecisions"></div>
+          <p class="bar-note">Gallery: 10 images from 5 identities. Probes: A_3 (enrolled), B_3 (enrolled), F (not enrolled).</p>
+        </div>
+      </section>
+
+      <div class="grid grid--2">
+        <div class="card">
+          <h3>Pipeline</h3>
+          <div class="pipeline">
+            <div class="step"><span class="step-num">1</span><div><b>Glare removal</b><span>Histogram peak above 150 → binary mask → morphological open/dilate → flood fill → inpaint to mid-grey.</span></div></div>
+            <div class="step"><span class="step-num">2</span><div><b>Boundary search</b><span>“Exploding circles”: sample mean brightness along circles and keep the largest radial jump for pupil and iris.</span></div></div>
+            <div class="step"><span class="step-num">3</span><div><b>Gabor encoding</b><span>Eight orientations, 21 × 21 patches, 9 radial × 8 angular × 2 sampled points → 2,304 bits.</span></div></div>
+            <div class="step"><span class="step-num">4</span><div><b>Match</b><span>Normalised Hamming distance against every gallery code; accept the nearest below 0.2.</span></div></div>
+            <div class="step"><span class="step-num">5</span><div><b>Decide</b><span>Distance below threshold → identity; otherwise “not in database”.</span></div></div>
+          </div>
+        </div>
+
+        <figure class="card media-card">
+          <div class="media-grid">
+            <figure><img src="assets/iris_raw.jpg" alt="Raw iris photograph" loading="lazy" /><figcaption>raw capture</figcaption></figure>
+            <figure><img src="assets/iris_no_glare.jpg" alt="Iris after glare removal" loading="lazy" /><figcaption>glare removed</figcaption></figure>
+          </div>
+          <img src="assets/iris_pairs.png" alt="Two iris pairs: a genuine pair with Hamming distance 0.076 and an impostor pair at 0.208" loading="lazy" style="margin-top:12px" />
+          <figcaption class="mono" style="margin-top:8px;font-size:10.5px;color:var(--dim)">gallery vs probe · distances from the repository's own matcher</figcaption>
+        </figure>
+      </div>
+
+      <div class="two-col mt-18">
+        <div class="card">
+          <h3>Deep variant: VGG16 → PCA → SVM</h3>
+          <p>Each MMU image is resized to 256 and centre-cropped to 224, passed through an ImageNet VGG16 with the classifier replaced by a flatten layer, reduced to 100 PCA components and classified with an RBF SVM.</p>
+          <p class="mono" style="color:var(--dim);font-size:11.5px">90 classes · 45 subjects × left/right · random 75/25 split</p>
+        </div>
+        <div class="card">
+          <h3>The threshold is the design decision</h3>
+          <p>The genuine distances (0.076, 0.077) are more than twice below the impostor distance (0.208). That margin is comfortable until it is not: at 0.21 the unknown probe becomes a false accept.</p>
+          <p>Open-set biometrics is always this trade — FAR against FRR, picked per deployment.</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <div>
+          <h3>Limits</h3>
+          <p>Five gallery identities and three probes is a demonstration, not an evaluation. The classical matcher also assumes a cooperative, near-frontal capture: no eyelid/eyelash masking, no rotation normalisation, and the circle search is a local heuristic rather than an integro-differential operator.</p>
+        </div>
+      </div>
+
+      <div class="pager">
+        <a href="#/fingerprint"><small>← Previous</small><b>Fingerprint</b></a>
+        <a class="next" href="#/gait"><small>Next →</small><b>Gait recognition</b></a>
+      </div>
+    </section>
+
+    <!-- ================================================================ GAIT -->
+    <section class="view" id="view-gait" data-view="gait" role="tabpanel" aria-labelledby="tab-gait" hidden>
+      <div class="crumbs"><a href="#/overview">Overview</a> / <span>Gait</span></div>
+      <div class="view-head">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>modality 04 · motion</p>
+        <h1>Gait recognition</h1>
+        <p class="lede">
+          Recognise a person from how they walk, using only binary silhouettes. Each walking sequence is
+          collapsed into a Gait Energy Image (GEI) and classified with a RandomForest; the repository also
+          carries GaitGraph, a skeleton-based graph convolutional network, as the modern reference.
+        </p>
+        <div class="chips">
+          <span class="chip">CASIA-B silhouettes</span>
+          <span class="chip">124 subjects · 11 view angles</span>
+          <span class="chip">scikit-learn · PyTorch (GaitGraph)</span>
+        </div>
+      </div>
+
+      <section class="stats-strip">
+        <div class="stat-card">
+          <b>99<em>%</em></b>
+          <span>best single run</span>
+          <small class="up">90° view · 7 training conditions</small>
+        </div>
+        <div class="stat-card">
+          <b>92.8<em>%</em></b>
+          <span>mean of six runs</span>
+          <small>each run tests one held-out condition</small>
+        </div>
+        <div class="stat-card">
+          <b>70<em>×210</em></b>
+          <span>GEI resolution</span>
+          <small>14,700 features per sequence</small>
+        </div>
+        <div class="stat-card">
+          <b>500</b>
+          <span>trees per forest</span>
+          <small>max depth 100 · 100 features</small>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>Try it — build a gait energy image</h2>
+            <p>Upload a short clip of someone walking across a static camera, or use your webcam. Frames are background-subtracted, cropped to the moving body and averaged — the same GEI the RandomForest consumes.</p>
+          </div>
+          <span class="badge">runs in your browser</span>
+        </div>
+
+        <div class="demo" data-demo="gait">
+          <div class="demo-bar">
+            <button class="btn btn--sm" data-cap="upload">Upload video</button>
+            <button class="btn btn--sm" data-cap="camera">Use camera</button>
+            <button class="btn btn--sm" data-cap="sample">Sample walk</button>
+            <span class="demo-status" data-cap-status>static camera works best</span>
+          </div>
+          <div class="demo-body">
+            <canvas class="demo-canvas" data-canvas width="980" height="340"></canvas>
+            <div class="demo-side">
+              <label class="demo-knob">
+                <span class="knob-head">motion threshold <b data-out="thr">18</b></span>
+                <input type="range" data-knob="thr" min="6" max="60" value="18" />
+              </label>
+              <div class="demo-out" data-out="stat">load a clip to start</div>
+            </div>
+          </div>
+          <input type="file" accept="video/*" hidden data-file />
+          <p class="demo-note">This is the classical front end, not the classifier: no identity is predicted. The sample replays CASIA-B silhouettes for subject 001 at 90°, which is why the silhouettes are clean — a webcam in a cluttered room will not be.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>Six held-out-condition runs</h2>
+            <p>Walking conditions are split randomly: train on <em>k</em> conditions, test on one unseen condition at a fixed view angle. The accuracy depends heavily on how many conditions were available.</p>
+          </div>
+          <span class="badge">measured here</span>
+        </div>
+
+        <div class="card">
+          <div class="bars" id="gaitBars">
+            <div class="bar-row"><span class="bar-label"><b>90°</b> · nm-02 <span class="bar-note">7 train</span></span><span class="bar-track"><span class="bar-fill" data-value="0.99"></span></span><span class="bar-value">99%</span></div>
+            <div class="bar-row"><span class="bar-label"><b>90°</b> · nm-05 <span class="bar-note">3 train</span></span><span class="bar-track"><span class="bar-fill" data-value="0.96"></span></span><span class="bar-value">96%</span></div>
+            <div class="bar-row"><span class="bar-label"><b>18°</b> · cl-02 <span class="bar-note">9 train</span></span><span class="bar-track"><span class="bar-fill is-blue" data-value="0.93"></span></span><span class="bar-value">93%</span></div>
+            <div class="bar-row"><span class="bar-label"><b>36°</b> · cl-01 <span class="bar-note">8 train</span></span><span class="bar-track"><span class="bar-fill is-blue" data-value="0.90"></span></span><span class="bar-value">90%</span></div>
+            <div class="bar-row"><span class="bar-label"><b>90°</b> · nm-06 <span class="bar-note">2 train</span></span><span class="bar-track"><span class="bar-fill" data-value="0.90"></span></span><span class="bar-value">90%</span></div>
+            <div class="bar-row"><span class="bar-label"><b>72°</b> · bg-02 <span class="bar-note">9 train</span></span><span class="bar-track"><span class="bar-fill is-amber" data-value="0.89"></span></span><span class="bar-value">89%</span></div>
+          </div>
+          <p class="bar-note">nm = normal walking · bg = with bag · cl = in coat. Bars are single runs, not averaged over seeds.</p>
+        </div>
+      </section>
+
+      <div class="grid grid--2">
+        <div class="card">
+          <h3>Pipeline</h3>
+          <div class="pipeline">
+            <div class="step"><span class="step-num">1</span><div><b>Binarise each frame</b><span>Threshold at 127, keep the largest external contour = the person.</span></div></div>
+            <div class="step"><span class="step-num">2</span><div><b>Crop and resize</b><span>Bounding box → 70 × 210, preserving the body aspect ratio.</span></div></div>
+            <div class="step"><span class="step-num">3</span><div><b>Average the sequence</b><span>Pixel-wise mean across the walking cycle gives one Gait Energy Image.</span></div></div>
+            <div class="step"><span class="step-num">4</span><div><b>Flatten</b><span>14,700-dimensional feature vector per sequence.</span></div></div>
+            <div class="step"><span class="step-num">5</span><div><b>RandomForest</b><span>500 trees, max depth 100, max features 100; one condition held out for test.</span></div></div>
+          </div>
+        </div>
+
+        <figure class="card media-card">
+          <img src="assets/gait_frames.png" alt="Six silhouette frames from a CASIA-B walking sequence" loading="lazy" />
+          <figcaption class="mono" style="margin-top:8px;font-size:10.5px;color:var(--dim)">six frames · subject 001 · 90°</figcaption>
+          <div class="media-grid mt-18">
+            <figure>
+              <img src="assets/gait_gei.png" alt="Gait energy image computed from the sequence" loading="lazy" />
+              <figcaption>GEI · computed here</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/gaitgraph_pipeline.png" alt="GaitGraph pipeline diagram" loading="lazy" style="background:#fff" />
+              <figcaption>GaitGraph pipeline</figcaption>
+            </figure>
+          </div>
+        </figure>
+      </div>
+
+      <section class="section mt-18">
+        <div class="section-head">
+          <div>
+            <h2>Reference: skeleton-based GCN</h2>
+            <p>GaitGraph (Teepe et al., ICIP 2021) estimates 2-D poses, builds a spatio-temporal skeleton graph and classifies it with a graph convolutional network. The implementation is included in the repository; the numbers are the published ones.</p>
+          </div>
+          <span class="badge">reference implementation</span>
+        </div>
+        <div class="table-wrap">
+          <table class="results-table">
+            <thead>
+              <tr><th>Condition</th><th>Mean top-1 (11 views)</th><th>What changes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>NM #5-6</td><td class="num best">87.7%</td><td class="wrap">Normal walking</td></tr>
+              <tr><td>BG #1-2</td><td class="num">74.8%</td><td class="wrap">Carrying a bag</td></tr>
+              <tr><td>CL #1-2</td><td class="num">66.3%</td><td class="wrap">Wearing a coat</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="callout">
+        <div>
+          <h3>Limits</h3>
+          <p>RandomForest on a GEI is a strong closed-set baseline but it has no notion of view angle beyond what the training data covers. Coat and bag conditions drop the GCN by 13 and 21 points, and the classical runs use only a handful of training conditions. Per-run accuracy on 124 subjects is not a deployment estimate.</p>
+        </div>
+      </div>
+
+      <div class="pager">
+        <a href="#/iris"><small>← Previous</small><b>Iris recognition</b></a>
+        <a class="next" href="#/voice"><small>Next →</small><b>Speaker recognition</b></a>
+      </div>
+    </section>
+
+    <!-- ================================================================ VOICE -->
+    <section class="view" id="view-voice" data-view="voice" role="tabpanel" aria-labelledby="tab-voice" hidden>
+      <div class="crumbs"><a href="#/overview">Overview</a> / <span>Voice</span></div>
+      <div class="view-head">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>modality 05 · spectrum</p>
+        <h1>Speaker recognition</h1>
+        <p class="lede">
+          Nine speakers, one short enrolment clip each and one test clip each. A MFCC + Gaussian Mixture
+          Model pipeline identifies the speaker by maximum log-likelihood; a pretrained D-TDNN provides the
+          modern speaker-verification reference.
+        </p>
+        <div class="chips">
+          <span class="chip">9-speaker set · 12.5 kHz</span>
+          <span class="chip">1 enrolment + 1 probe per speaker</span>
+          <span class="chip">librosa · scikit-learn · PyTorch</span>
+        </div>
+      </div>
+
+      <section class="stats-strip">
+        <div class="stat-card">
+          <b>8/9</b>
+          <span>probes identified</span>
+          <small class="up">best MFCC / GMM configuration</small>
+        </div>
+        <div class="stat-card">
+          <b>17–50</b>
+          <span>MFCC coefficients swept</span>
+          <small>with 16–50 GMM components</small>
+        </div>
+        <div class="stat-card">
+          <b>1.81<em>% EER</em></b>
+          <span>D-TDNN reference</span>
+          <small>VoxCeleb1-O · cosine backend</small>
+        </div>
+        <div class="stat-card">
+          <b>4,874</b>
+          <span>VoxCeleb test wavs</span>
+          <small>with trial list in the repo</small>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>Try it — watch the features, live</h2>
+            <p>Open the microphone and speak for a few seconds. The page draws the waveform and the MFCC frames that the GMM actually models. Audio never leaves your device.</p>
+          </div>
+          <span class="badge">microphone · local only</span>
+        </div>
+
+        <div class="demo" data-demo="voice">
+          <div class="demo-bar">
+            <button class="btn btn--sm" data-cap="mic">Start microphone</button>
+            <button class="btn btn--sm" data-cap="stop">Stop</button>
+            <span class="demo-status" data-cap-status>no audio is recorded or uploaded</span>
+          </div>
+          <div class="demo-body">
+            <canvas class="demo-canvas" data-canvas width="960" height="340"></canvas>
+            <div class="demo-side">
+              <div class="demo-out" data-out="stat">microphone idle</div>
+            </div>
+          </div>
+          <p class="demo-note">The heatmap is an energy-based MFCC approximation of the librosa front end used by <code>voiceClassic.py</code>: 26 mel bands, log energies, DCT-II, 13 coefficients. It shows what the model sees, not who is speaking.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>Parameter sweep</h2>
+            <p>Each row is a full train-and-test pass. The prediction vector is the nine test clips in order, so the number of positions that equal [1…9] is the score.</p>
+          </div>
+          <span class="badge">measured here</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="results-table">
+            <thead>
+              <tr><th>MFCC</th><th>GMM components</th><th>Predictions (speakers 1–9)</th><th>Correct</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="num">17</td><td class="num">17</td><td class="num">9 9 9 9 9 9 9 9 9</td><td class="num">1 / 9</td></tr>
+              <tr><td class="num">20</td><td class="num">32</td><td class="num">1 2 6 4 5 6 7 8 9</td><td class="num best">8 / 9</td></tr>
+              <tr><td class="num">25</td><td class="num">32</td><td class="num">1 2 8 4 5 6 7 8 9</td><td class="num best">8 / 9</td></tr>
+              <tr><td class="num">30</td><td class="num">32</td><td class="num">1 2 7 4 5 6 7 8 9</td><td class="num best">8 / 9</td></tr>
+              <tr><td class="num">39</td><td class="num">16</td><td class="num">1 2 8 4 5 6 7 8 9</td><td class="num best">8 / 9</td></tr>
+              <tr><td class="num">39</td><td class="num">22</td><td class="num">1 2 7 4 5 6 8 8 9</td><td class="num">7 / 9</td></tr>
+              <tr><td class="num">39</td><td class="num">50</td><td class="num">1 5 4 1 2 3 4 5 6</td><td class="num">1 / 9</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="grid grid--2">
+        <div class="card">
+          <h3>Pipeline</h3>
+          <div class="pipeline">
+            <div class="step"><span class="step-num">1</span><div><b>Load audio</b><span>librosa at native 12.5 kHz; no resampling, no VAD.</span></div></div>
+            <div class="step"><span class="step-num">2</span><div><b>MFCC</b><span>17–50 cepstral coefficients per frame, transposed to frames × coefficients.</span></div></div>
+            <div class="step"><span class="step-num">3</span><div><b>One GMM per speaker</b><span>16–50 Gaussian components fitted to the enrolment clip.</span></div></div>
+            <div class="step"><span class="step-num">4</span><div><b>Score</b><span>Average log-likelihood of the probe under each model; argmax wins.</span></div></div>
+            <div class="step"><span class="step-num">5</span><div><b>No rejection</b><span>The closest speaker is always returned — an open-set variant would need a likelihood floor.</span></div></div>
+          </div>
+        </div>
+
+        <figure class="card media-card">
+          <img src="assets/voice_waveform.png" alt="Waveform of a one-second voice sample" loading="lazy" />
+          <figcaption class="mono" style="margin-top:8px;font-size:10.5px;color:var(--dim)">enrolment clip s1.wav · 1.04 s</figcaption>
+          <p style="margin-top:12px">The signal has two voiced bursts separated by a short pause. MFCCs describe the spectral envelope of each 25 ms frame; the GMM models the distribution of those frames.</p>
+        </figure>
+      </div>
+
+      <div class="two-col mt-18">
+        <div class="card">
+          <h3>Deep reference: D-TDNN</h3>
+          <p>A Densely Connected Time-Delay Neural Network (Yu &amp; Li, INTERSPEECH 2020) with 2.8 M parameters and 512-D embeddings, trained with softmax and scored with cosine similarity.</p>
+          <p class="mono" style="color:var(--dim);font-size:11.5px">VoxCeleb1-O · EER 1.81% · DCF 0.20</p>
+        </div>
+        <div class="card">
+          <h3>What the sweep shows</h3>
+          <p>17 coefficients with 17 components collapse to a single speaker: the models are too coarse to separate voices and every probe prefers the same one. Once the representation is rich enough, the errors shift to specific confusable pairs.</p>
+          <p>9 speakers is enough to demonstrate the method, not enough to claim 89% generalises.</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <div>
+          <h3>Limits</h3>
+          <p>One probe per speaker and no channel variability. A real speaker-recognition system is evaluated with many sessions per speaker, cross-channel trials and an explicit verification threshold (EER/DCF), which is exactly what the D-TDNN row reports.</p>
+        </div>
+      </div>
+
+      <div class="pager">
+        <a href="#/gait"><small>← Previous</small><b>Gait recognition</b></a>
+        <a class="next" href="#/keystroke"><small>Next →</small><b>Keystroke dynamics</b></a>
+      </div>
+    </section>
+
+    <!-- ================================================================ KEYSTROKE -->
+    <section class="view" id="view-keystroke" data-view="keystroke" role="tabpanel" aria-labelledby="tab-keystroke" hidden>
+      <div class="crumbs"><a href="#/overview">Overview</a> / <span>Keystroke</span></div>
+      <div class="view-head">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>modality 06 · timing</p>
+        <h1>Keystroke dynamics — GMM baseline</h1>
+        <p class="lede">
+          Everyone types the same password, but not at the same rhythm. The DSL StrongPassword dataset
+          records 51 subjects typing <code>.tie5Roanl</code> 400 times each, with hold time (H),
+          down-down (DD) and up-down (UD) delays per key.
+        </p>
+        <div class="chips">
+          <span class="chip">DSL StrongPassword</span>
+          <span class="chip">51 subjects × 400 reps</span>
+          <span class="chip">scikit-learn GMM</span>
+        </div>
+      </div>
+
+      <section class="stats-strip">
+        <div class="stat-card">
+          <b>62.5<em>%</em></b>
+          <span>overall accuracy</span>
+          <small class="up">measured in this run · 80/20 split</small>
+        </div>
+        <div class="stat-card">
+          <b>73.2<em>%</em></b>
+          <span>best feature family</span>
+          <small>hold time (H) alone</small>
+        </div>
+        <div class="stat-card">
+          <b>51<em>×400</em></b>
+          <span>subjects × repetitions</span>
+          <small>DSL StrongPassword</small>
+        </div>
+        <div class="stat-card">
+          <b>15,300</b>
+          <span>GMM fits</span>
+          <small>leave-one-out threshold search</small>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>Try it — type the password</h2>
+            <p>The dataset's password is <code>.tie5Roanl</code>. Type it five times — pressing <kbd>Enter</kbd> after each attempt — to enrol a profile from your own rhythm, then type it once more to be scored against it. Timings stay in the page.</p>
+          </div>
+          <span class="badge">no recording · local only</span>
+        </div>
+
+        <div class="demo" data-demo="keystroke">
+          <div class="demo-bar">
+            <button class="btn btn--sm" data-ks-reset>Reset profile</button>
+            <span class="demo-status">five attempts to enrol · then one to score</span>
+          </div>
+          <div class="demo-body">
+            <div>
+              <input class="ks-input" data-ks-input type="text" maxlength="11" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type .tie5Roanl here" aria-label="Type the DSL password" />
+              <div class="ks-dots" data-ks-dots></div>
+              <div class="demo-out" style="margin-top:10px" data-out="hint">type the password, then press Enter</div>
+            </div>
+            <div class="demo-side">
+              <div class="demo-out" data-out="stat">0 / 5 enrolment attempts</div>
+              <div class="demo-out" data-out="verdict"></div>
+            </div>
+          </div>
+          <p class="demo-note">Enrolment scores are leave-one-out against your own five samples; the “closest DSL subject” row compares your timing vector with the mean profile of each of the 51 recorded typists after z-scoring. It is a demonstration of behavioural biometrics, not an authentication system: keyboards, fatigue and posture change the signal.</p>
+        </div>
+      </section>
+
+      <div class="grid grid--2">
+        <div class="card">
+          <h3>Pipeline</h3>
+          <div class="pipeline">
+            <div class="step"><span class="step-num">1</span><div><b>Parse per-key timings</b><span>All <code>H.*</code>, <code>DD.*</code> and <code>UD.*</code> columns; UD is combined with the matching H value.</span></div></div>
+            <div class="step"><span class="step-num">2</span><div><b>Split per subject</b><span>80% of each subject's repetitions for training, 20% held out.</span></div></div>
+            <div class="step"><span class="step-num">3</span><div><b>Fit GMMs</b><span>One 5-component mixture per subject, per timing family.</span></div></div>
+            <div class="step"><span class="step-num">4</span><div><b>LOOM threshold</b><span>Leave-one-out log-likelihoods; drop outliers beyond 3σ; the floor is the minimum of the rest.</span></div></div>
+            <div class="step"><span class="step-num">5</span><div><b>Score and decide</b><span>Accept the highest-scoring subject above their own threshold; otherwise “unknown”.</span></div></div>
+          </div>
+        </div>
+
+        <div class="card" id="keystrokeClassicCard">
+          <h3>Measured accuracy</h3>
+          <p>The script reports accuracy per timing family plus an overall score over all predictions. This run uses the repository's data and hyper-parameters unchanged.</p>
+          <div class="table-wrap" style="border:0;background:none">
+            <table class="results-table" style="min-width:0" id="keystrokeClassicTable">
+              <thead><tr><th>Feature family</th><th>Accuracy</th></tr></thead>
+              <tbody>
+                <tr><td>Hold time (H)</td><td class="num" data-ks="KD">73.2%</td></tr>
+                <tr><td>Down-down (DD)</td><td class="num" data-ks="DDKL">59.1%</td></tr>
+                <tr><td>Up-down (UUKL)</td><td class="num" data-ks="UUKL">55.2%</td></tr>
+                <tr><td><strong>Overall</strong></td><td class="num" data-ks="overall">62.5%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="bar-note">The full sweep is 15,300 GMM fits — it runs for a few minutes on CPU.</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <div>
+          <h3>Why a per-subject threshold</h3>
+          <p>A single global acceptance threshold would either reject consistent typists or accept impostors who happen to be close to an inconsistent one. LOOM sets a floor per subject and per feature family, so a noisy typist gets a wider acceptance region than a metronomic one.</p>
+          <p>This is a behavioural modality: cheap to capture, easy to combine with a password, and unstable across keyboards, fatigue and injury.</p>
+        </div>
+      </div>
+
+      <div class="pager">
+        <a href="#/voice"><small>← Previous</small><b>Speaker recognition</b></a>
+        <a class="next" href="#/keystroke-ai"><small>Next →</small><b>Deep keystroke</b></a>
+      </div>
+    </section>
+
+    <!-- ================================================================ KEYSTROKE AI -->
+    <section class="view" id="view-keystroke-ai" data-view="keystroke-ai" role="tabpanel" aria-labelledby="tab-keystroke-ai" hidden>
+      <div class="crumbs"><a href="#/overview">Overview</a> / <span>Deep keystroke</span></div>
+      <div class="view-head">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>modality 07 · timing + representation learning</p>
+        <h1>Deep keystroke — 51-class MLP</h1>
+        <p class="lede">
+          The same DSL dataset, treated as a 51-way classification problem. Six feature views — all timing
+          channels, each family alone, and two PCA projections — are pushed through a small Keras MLP to
+          see how much identity is in each representation.
+        </p>
+        <div class="chips">
+          <span class="chip">DSL StrongPassword</span>
+          <span class="chip">51 classes</span>
+          <span class="chip">Keras / TensorFlow</span>
+        </div>
+      </div>
+
+      <section class="stats-strip">
+        <div class="stat-card">
+          <b>89.9<em>%</em></b>
+          <span>accuracy · all timing features</span>
+          <small class="up">150-node hidden layers</small>
+        </div>
+        <div class="stat-card">
+          <b>6</b>
+          <span>feature views compared</span>
+          <small>total · H · DD · UD · PCA3 · PCA10</small>
+        </div>
+        <div class="stat-card">
+          <b>75</b>
+          <span>epochs per model</span>
+          <small>batch 5 · dropout 0.2</small>
+        </div>
+        <div class="stat-card">
+          <b>50–300</b>
+          <span>hidden width swept</span>
+          <small>6 checkpoints per feature view</small>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>Feature view comparison</h2>
+            <p>Same network, same split, different input. The concatenated timing vector is the only representation that gets close to usable identification accuracy.</p>
+          </div>
+          <span class="badge">150 nodes · measured here</span>
+        </div>
+
+        <div class="card">
+          <div class="bars" id="ksBars">
+            <div class="bar-row"><span class="bar-label"><b>All timings</b> · H+DD+UD</span><span class="bar-track"><span class="bar-fill" data-value="0.8987"></span></span><span class="bar-value">89.9%</span></div>
+            <div class="bar-row"><span class="bar-label"><b>PCA-10</b></span><span class="bar-track"><span class="bar-fill is-violet" data-value="0.7507"></span></span><span class="bar-value">75.1%</span></div>
+            <div class="bar-row"><span class="bar-label"><b>UD</b> · up-down</span><span class="bar-track"><span class="bar-fill is-blue" data-value="0.7249"></span></span><span class="bar-value">72.5%</span></div>
+            <div class="bar-row"><span class="bar-label"><b>H</b> · hold</span><span class="bar-track"><span class="bar-fill is-amber" data-value="0.6233"></span></span><span class="bar-value">62.3%</span></div>
+            <div class="bar-row"><span class="bar-label"><b>DD</b> · down-down</span><span class="bar-track"><span class="bar-fill is-amber" data-value="0.6086"></span></span><span class="bar-value">60.9%</span></div>
+            <div class="bar-row"><span class="bar-label"><b>PCA-3</b></span><span class="bar-track"><span class="bar-fill is-violet" data-value="0.1961"></span></span><span class="bar-value">19.6%</span></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid grid--2">
+        <div class="card">
+          <h3>Pipeline</h3>
+          <div class="pipeline">
+            <div class="step"><span class="step-num">1</span><div><b>Feature construction</b><span>31 timing values per repetition; PCA variants reduce them to 3 or 10 dimensions first.</span></div></div>
+            <div class="step"><span class="step-num">2</span><div><b>One-hot targets</b><span>51 subjects → 51 softmax outputs.</span></div></div>
+            <div class="step"><span class="step-num">3</span><div><b>MLP</b><span>Dense(150, ReLU) → Dropout 0.2 → Dense(150, ReLU) → Dropout 0.2 → softmax.</span></div></div>
+            <div class="step"><span class="step-num">4</span><div><b>Train</b><span>Adam, categorical cross-entropy, 75 epochs, batch 5, 80/20 stratified split.</span></div></div>
+            <div class="step"><span class="step-num">5</span><div><b>Compare widths</b><span>Nodes 50, 100, 150, 200, 250, 300; logs and weights saved per run.</span></div></div>
+          </div>
+        </div>
+
+        <figure class="card media-card">
+          <img src="assets/keystroke_tsne.png" alt="t-SNE projection of the keystroke features for ten classes" loading="lazy" />
+          <figcaption class="mono" style="margin-top:8px;font-size:10.5px;color:var(--dim)">t-SNE · first ten classes</figcaption>
+          <p style="margin-top:12px">Some subjects form clean islands; others overlap heavily. That structure predicts the confusion pairs the classifier makes.</p>
+        </figure>
+      </div>
+
+      <div class="callout">
+        <div>
+          <h3>Limits</h3>
+          <p>This is closed-set identification on data from a single keyboard and a single typed string. The high accuracy on “all timings” partly reflects subject-specific quirks that would not survive a keyboard change. PCA to three dimensions removing 70 points is a useful warning: dimensionality reduction is not free.</p>
+        </div>
+      </div>
+
+      <div class="pager">
+        <a href="#/keystroke"><small>← Previous</small><b>Keystroke dynamics</b></a>
+        <a class="next" href="#/retina"><small>Next →</small><b>Retinal vessels</b></a>
+      </div>
+    </section>
+
+    <!-- ================================================================ RETINA -->
+    <section class="view" id="view-retina" data-view="retina" role="tabpanel" aria-labelledby="tab-retina" hidden>
+      <div class="crumbs"><a href="#/overview">Overview</a> / <span>Retina</span></div>
+      <div class="view-head">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>modality 08 · vasculature</p>
+        <h1>Retinal vessel segmentation</h1>
+        <p class="lede">
+          The vessel tree on the retina is a stable biometric, but first you have to find it. This is a
+          morphology-only baseline: contrast enhancement, border masking, adaptive thresholding and
+          skeletonisation, scored against hand-drawn STARE labels. A UNet-family toolkit is included for
+          the learned version.
+        </p>
+        <div class="chips">
+          <span class="chip">STARE · 20 labelled images</span>
+          <span class="chip">RIDB captures</span>
+          <span class="chip">OpenCV · PyTorch (VesselSeg)</span>
+        </div>
+      </div>
+
+      <section class="stats-strip">
+        <div class="stat-card">
+          <b>0.442</b>
+          <span>mean Dice</span>
+          <small>3 STARE images · labels-ah</small>
+        </div>
+        <div class="stat-card">
+          <b>0.678</b>
+          <span>sensitivity</span>
+          <small>thick vessels found, capillaries missed</small>
+        </div>
+        <div class="stat-card">
+          <b>0.899</b>
+          <span>specificity</span>
+          <small>few false positives outside the tree</small>
+        </div>
+        <div class="stat-card">
+          <b>0.883</b>
+          <span>pixel accuracy</span>
+          <small>vessels are ~10% of pixels</small>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>Try it — segment your own fundus image</h2>
+            <p>Upload a retinal photograph or take one of the sample frames. A browser port of <code>retinaVessel.py</code> enhances local contrast, masks the camera border, thresholds the vessel tree and thins it to a one-pixel skeleton.</p>
+          </div>
+          <span class="badge">runs in your browser</span>
+        </div>
+
+        <div class="demo" data-demo="retina">
+          <div class="demo-bar">
+            <button class="btn btn--sm" data-cap="upload">Upload fundus</button>
+            <button class="btn btn--sm" data-cap="camera">Use camera</button>
+            <button class="btn btn--sm" data-cap="sample">Sample retina</button>
+            <span class="demo-status" data-cap-status>nothing leaves your browser</span>
+          </div>
+          <div class="demo-body">
+            <canvas class="demo-canvas" data-canvas width="980" height="560"></canvas>
+            <div class="demo-side">
+              <label class="demo-knob">
+                <span class="knob-head">threshold offset C <b data-out="c">1</b></span>
+                <input type="range" data-knob="c" min="0" max="14" value="1" />
+              </label>
+              <label class="demo-knob">
+                <span class="knob-head">window <b data-out="win">11</b></span>
+                <input type="range" data-knob="win" min="5" max="31" step="2" value="11" />
+              </label>
+              <div class="demo-out" data-out="stat">load a fundus image to start</div>
+            </div>
+          </div>
+          <input type="file" accept="image/*" hidden data-file />
+          <p class="demo-note">A camera phone through a non-mydriatic lens is not a fundus camera; the sample is the RIDB frame used in the results above. Slide C up to suppress noise or down to catch thinner vessels — the default 1 keeps the same vessel density as the Python run. Dice and sensitivity are only reported where hand-drawn STARE labels exist, so this demo shows the segmentation and not a score.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>Per-image scores</h2>
+            <p>Measured against the first human observer's labels. Dice is the honest metric here: pixel accuracy is dominated by background.</p>
+          </div>
+          <span class="badge">measured here</span>
+        </div>
+        <div class="table-wrap">
+          <table class="results-table">
+            <thead>
+              <tr><th>Image</th><th>Dice</th><th>Sensitivity</th><th>Specificity</th><th>Accuracy</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>im0001</td><td class="num best">0.471</td><td class="num">0.633</td><td class="num">0.909</td><td class="num">0.887</td></tr>
+              <tr><td>im0002</td><td class="num">0.433</td><td class="num">0.582</td><td class="num">0.921</td><td class="num">0.898</td></tr>
+              <tr><td>im0003</td><td class="num">0.422</td><td class="num">0.820</td><td class="num">0.868</td><td class="num">0.865</td></tr>
+              <tr><td><strong>Mean</strong></td><td class="num best">0.442</td><td class="num">0.678</td><td class="num">0.899</td><td class="num">0.883</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="grid grid--2">
+        <div class="card">
+          <h3>Pipeline</h3>
+          <div class="pipeline">
+            <div class="step"><span class="step-num">1</span><div><b>CLAHE</b><span>Clip limit 2.0, 8 × 8 tiles — local contrast without blowing out the optic disc.</span></div></div>
+            <div class="step"><span class="step-num">2</span><div><b>Border mask</b><span>Flood fill from (0,0), dilate, invert — removes the black camera border.</span></div></div>
+            <div class="step"><span class="step-num">3</span><div><b>Adaptive threshold</b><span>Gaussian, 11 × 11 window, C = 2, inverted so vessels are white.</span></div></div>
+            <div class="step"><span class="step-num">4</span><div><b>Clean up</b><span>Median blur 5, morphological closing 3 × 3, drop components under 500 px.</span></div></div>
+            <div class="step"><span class="step-num">5</span><div><b>Skeletonise</b><span>Morphological thinning with a 3 × 3 cross until no pixels remain.</span></div></div>
+          </div>
+        </div>
+
+        <figure class="card media-card">
+          <div class="media-strip" style="grid-template-columns:1fr">
+            <figure><img src="assets/retina_raw.jpg" alt="Colour retinal fundus image" loading="lazy" /><figcaption>input · RIDB</figcaption></figure>
+          </div>
+          <div class="media-grid mt-18">
+            <figure><img src="assets/retina_mask.png" alt="Binary vessel mask" loading="lazy" /><figcaption>thresholded mask</figcaption></figure>
+            <figure><img src="assets/retina_skeleton.png" alt="One-pixel-wide vessel skeleton" loading="lazy" /><figcaption>skeleton</figcaption></figure>
+          </div>
+          <figcaption class="mono" style="margin-top:8px;font-size:10.5px;color:var(--dim)">all three images produced by the repository pipeline</figcaption>
+        </figure>
+      </div>
+
+      <div class="two-col mt-18">
+        <div class="card">
+          <h3>Reference: VesselSeg-Pytorch</h3>
+          <p>The repository includes a full segmentation toolkit — UNet, DenseUNet and LadderNet variants — with patch extraction, DRIVE/STARE/CHASE_DB1 data loaders and Dice/ROC evaluation.</p>
+          <p class="mono" style="color:var(--dim);font-size:11.5px">learned segmentation · patch-based training · PyTorch</p>
+        </div>
+        <div class="card">
+          <h3>Where the baseline fails</h3>
+          <p>Sensitivity 0.58–0.82 versus specificity around 0.90: the threshold keeps the thick, high-contrast vessels and loses the fine capillary bed. The skeleton inherits those gaps.</p>
+          <p>Dice 0.44 is a reasonable morphology baseline and a poor segmentation system — which is exactly why the deep toolkit is in the same folder.</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <div>
+          <h3>Limits</h3>
+          <p>Three images and one annotator. Fundus images vary in illumination and pigmentation, and a fixed 11 × 11 adaptive window does not adapt to magnification. This is a pipeline demonstration with an honest baseline score, not a clinical tool.</p>
+        </div>
+      </div>
+
+      <div class="pager">
+        <a href="#/keystroke-ai"><small>← Previous</small><b>Deep keystroke</b></a>
+        <a class="next" href="#/overview"><small>Back to →</small><b>Overview</b></a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>Biometrics · Umut Alperen Cengiz</span>
+      <span>
+        <a href="https://github.com/umutalperencengiz/Biometrics" target="_blank" rel="noopener">GitHub repository ↗</a>
+        &nbsp;·&nbsp; Caltech Faces, FVC2000, MMU, CASIA-B, DSL, STARE, VoxCeleb1
+      </span>
+      <span>Reference implementations: GaitGraph (Teepe et al.), D-TDNN (Yu &amp; Li), VesselSeg-Pytorch (lee-zq) — MIT / research licences.</span>
+    </div>
+  </footer>
+
+</body>
+</html>

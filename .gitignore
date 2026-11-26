@@ -4,4 +4,4 @@
 **/model_ft.pth/
 **/GaitDatasetB-silh/
 **/STARE/
-**/VoxCeleb1_test_wav/
+**/VoxCeleb1_test_wav/**/__pycache__/

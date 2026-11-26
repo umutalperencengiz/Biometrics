@@ -1,0 +1,90 @@
+{
+  "face": {
+    "train": 312,
+    "test": 97,
+    "identities": 19,
+    "models": {
+      "Eigenfaces": 85.6,
+      "Fisherfaces": 96.9,
+      "LBPH": 96.9
+    }
+  },
+  "fingerprint": {
+    "classes": 10,
+    "train_images": 599,
+    "val_images": 201,
+    "val_accuracy": 96.5
+  },
+  "iris": {
+    "gallery_images": 10,
+    "gallery_identities": 5,
+    "threshold": 0.2,
+    "rows": [
+      {
+        "probe": "irisA_3.png",
+        "truth": "irisA",
+        "nearest": "irisA",
+        "distance": 0.076,
+        "decision": "accept",
+        "correct": true
+      },
+      {
+        "probe": "irisB_3.png",
+        "truth": "irisB",
+        "nearest": "irisB",
+        "distance": 0.077,
+        "decision": "accept",
+        "correct": true
+      },
+      {
+        "probe": "irisF.png",
+        "truth": "irisF",
+        "nearest": "irisA",
+        "distance": 0.208,
+        "decision": "reject",
+        "correct": false
+      }
+    ]
+  },
+  "retina": {
+    "images": [
+      {
+        "image": "im0001",
+        "dice": 0.471,
+        "sensitivity": 0.633,
+        "specificity": 0.909,
+        "accuracy": 0.887
+      },
+      {
+        "image": "im0002",
+        "dice": 0.433,
+        "sensitivity": 0.582,
+        "specificity": 0.921,
+        "accuracy": 0.898
+      },
+      {
+        "image": "im0003",
+        "dice": 0.422,
+        "sensitivity": 0.82,
+        "specificity": 0.868,
+        "accuracy": 0.865
+      }
+    ],
+    "mean": {
+      "dice": 0.442,
+      "sensitivity": 0.678,
+      "specificity": 0.899,
+      "accuracy": 0.883
+    }
+  },
+  "keystroke": {
+    "results": {
+      "KD": 73.2,
+      "DDKL": 59.1,
+      "UUKL": 55.2,
+      "overall": 62.5
+    },
+    "features": ["hold time (H)", "down-down (DD)", "up-down (UD)"],
+    "note": "GMM 5 components per subject per timing family, LOOM threshold, 80/20 split, DSL StrongPassword"
+  }
+}

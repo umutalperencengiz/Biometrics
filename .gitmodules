@@ -1,0 +1,12 @@
+[submodule "GaitRecognition/GaitGraph"]
+	path = GaitRecognition/GaitGraph
+	url = https://github.com/tteepe/GaitGraph.git
+[submodule "Retina Vessel Recognition/VesselSeg-Pytorch"]
+	path = Retina Vessel Recognition/VesselSeg-Pytorch
+	url = https://github.com/lee-zq/VesselSeg-Pytorch.git
+[submodule "VoiceRecognition/VoiceRecognitionAI/D-TDNN"]
+	path = VoiceRecognition/VoiceRecognitionAI/D-TDNN
+	url = https://github.com/yuyq96/D-TDNN.git
+[submodule "keystrokeAI/keystroke-biometrics"]
+	path = keystrokeAI/keystroke-biometrics
+	url = https://github.com/njanakiev/keystroke-biometrics.git

@@ -1,7 +1,8 @@
 **/.venv/
 **/.vscode/
+**/__pycache__/
 **/casia-b/
-**/model_ft.pth/
+**/model_ft.pth
 **/GaitDatasetB-silh/
 **/STARE/
-**/VoxCeleb1_test_wav/**/__pycache__/
+**/VoxCeleb1_test_wav/

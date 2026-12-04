@@ -23,7 +23,7 @@ locally. Nothing is uploaded.
 | 5 | Speaker recognition | MFCC + GMM per speaker | 9-speaker set · 12.5 kHz clips | 8/9 clips identified |
 | 6 | Keystroke dynamics | Hold / down-down / up-down timings, GMM per subject | DSL StrongPassword · 51 subjects × 400 reps | 62.5% overall (73.2% hold time alone) |
 | 7 | Deep keystroke | MLP over six feature views | DSL StrongPassword · 51 classes | 89.9% accuracy |
-| 8 | Retinal vessels | CLAHE, adaptive threshold, morphology, Zhang–Suen | STARE · 20 labelled images | 0.442 mean Dice |
+| 8 | Retinal vessels | CLAHE, adaptive threshold, morphology, Zhang–Suen | STARE · 20 labelled images | 0.537 mean Dice (3 hardest frames) · 0.657 over all 20 |
 
 Third-party reference implementations (GaitGraph, VesselSeg-Pytorch, D-TDNN,
 keystroke-biometrics) ship alongside for comparison and are labelled as such on

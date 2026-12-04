@@ -164,7 +164,7 @@
             <span class="glyph">RV</span>
             <h3>Retinal vessels</h3>
             <span class="pmeta">STARE · RIDB</span>
-            <span class="pmetric"><b>0.44</b> Dice<br>morphology → skeleton</span>
+            <span class="pmetric"><b>0.54</b> Dice<br>morphology → skeleton</span>
           </a>
         </div>
       </section>
@@ -236,7 +236,7 @@
                 <td>Retina</td>
                 <td>STARE / RIDB</td>
                 <td class="wrap">CLAHE + adaptive threshold + skeleton</td>
-                <td class="num best">0.44 Dice</td>
+                <td class="num best">0.54 Dice</td>
               </tr>
             </tbody>
           </table>
@@ -1201,22 +1201,22 @@
 
       <section class="stats-strip">
         <div class="stat-card">
-          <b>0.442</b>
+          <b>0.537</b>
           <span>mean Dice</span>
           <small>3 STARE images · labels-ah</small>
         </div>
         <div class="stat-card">
-          <b>0.678</b>
+          <b>0.682</b>
           <span>sensitivity</span>
           <small>thick vessels found, capillaries missed</small>
         </div>
         <div class="stat-card">
-          <b>0.899</b>
+          <b>0.911</b>
           <span>specificity</span>
           <small>few false positives outside the tree</small>
         </div>
         <div class="stat-card">
-          <b>0.883</b>
+          <b>0.889</b>
           <span>pixel accuracy</span>
           <small>vessels are ~10% of pixels</small>
         </div>
@@ -1261,7 +1261,7 @@
         <div class="section-head">
           <div>
             <h2>Per-image scores</h2>
-            <p>Measured against the first human observer's labels. Dice is the honest metric here: pixel accuracy is dominated by background.</p>
+            <p>Measured against the first human observer's labels. Dice is the honest metric here: pixel accuracy is dominated by background. These three are the hardest frames in the set; the same chain averages <b>0.657 Dice across all 20 labelled STARE images</b>.</p>
           </div>
           <span class="badge">measured here</span>
         </div>
@@ -1271,10 +1271,10 @@
               <tr><th>Image</th><th>Dice</th><th>Sensitivity</th><th>Specificity</th><th>Accuracy</th></tr>
             </thead>
             <tbody>
-              <tr><td>im0001</td><td class="num best">0.471</td><td class="num">0.633</td><td class="num">0.909</td><td class="num">0.887</td></tr>
-              <tr><td>im0002</td><td class="num">0.433</td><td class="num">0.582</td><td class="num">0.921</td><td class="num">0.898</td></tr>
-              <tr><td>im0003</td><td class="num">0.422</td><td class="num">0.820</td><td class="num">0.868</td><td class="num">0.865</td></tr>
-              <tr><td><strong>Mean</strong></td><td class="num best">0.442</td><td class="num">0.678</td><td class="num">0.899</td><td class="num">0.883</td></tr>
+              <tr><td>im0001</td><td class="num best">0.568</td><td class="num">0.637</td><td class="num">0.925</td><td class="num">0.893</td></tr>
+              <tr><td>im0002</td><td class="num">0.541</td><td class="num">0.584</td><td class="num">0.941</td><td class="num">0.908</td></tr>
+              <tr><td>im0003</td><td class="num">0.502</td><td class="num">0.826</td><td class="num">0.868</td><td class="num">0.865</td></tr>
+              <tr><td><strong>Mean</strong></td><td class="num best">0.537</td><td class="num">0.682</td><td class="num">0.911</td><td class="num">0.889</td></tr>
             </tbody>
           </table>
         </div>
@@ -1312,8 +1312,8 @@
         </div>
         <div class="card">
           <h3>Where the baseline fails</h3>
-          <p>Sensitivity 0.58–0.82 versus specificity around 0.90: the threshold keeps the thick, high-contrast vessels and loses the fine capillary bed. The skeleton inherits those gaps.</p>
-          <p>Dice 0.44 is a reasonable morphology baseline and a poor segmentation system — which is exactly why the deep toolkit is in the same folder.</p>
+          <p>Sensitivity 0.58–0.83 versus specificity around 0.90: the threshold keeps the thick, high-contrast vessels and loses the fine capillary bed. The skeleton inherits those gaps.</p>
+          <p>Dice 0.54 on the hardest frames, 0.66 across the full set: a decent morphology baseline, still clearly short of a learned segmentation system — which is exactly why the deep toolkit is in the same folder.</p>
         </div>
       </div>
 

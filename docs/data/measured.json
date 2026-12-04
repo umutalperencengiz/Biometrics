@@ -50,31 +50,38 @@
     "images": [
       {
         "image": "im0001",
-        "dice": 0.471,
-        "sensitivity": 0.633,
-        "specificity": 0.909,
-        "accuracy": 0.887
+        "dice": 0.568,
+        "sensitivity": 0.637,
+        "specificity": 0.925,
+        "accuracy": 0.893
       },
       {
         "image": "im0002",
-        "dice": 0.433,
-        "sensitivity": 0.582,
-        "specificity": 0.921,
-        "accuracy": 0.898
+        "dice": 0.541,
+        "sensitivity": 0.584,
+        "specificity": 0.941,
+        "accuracy": 0.908
       },
       {
         "image": "im0003",
-        "dice": 0.422,
-        "sensitivity": 0.82,
+        "dice": 0.502,
+        "sensitivity": 0.826,
         "specificity": 0.868,
         "accuracy": 0.865
       }
     ],
     "mean": {
-      "dice": 0.442,
-      "sensitivity": 0.678,
-      "specificity": 0.899,
-      "accuracy": 0.883
+      "dice": 0.537,
+      "sensitivity": 0.682,
+      "specificity": 0.911,
+      "accuracy": 0.889
+    },
+    "all20": {
+      "images": 20,
+      "dice": 0.657,
+      "sensitivity": 0.73,
+      "specificity": 0.943,
+      "accuracy": 0.922
     }
   },
   "keystroke": {
